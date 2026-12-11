@@ -524,7 +524,7 @@ body::before {
 
 /* Cabeçalho em vidro roxo */
 .site-header {
-  background: rgba(77, 25, 174, .68);
+  background: rgba(77, 25, 174, .90);
   -webkit-backdrop-filter: blur(20px) saturate(175%);
   backdrop-filter: blur(20px) saturate(175%);
   border-bottom: 1px solid rgba(255, 255, 255, .28);
@@ -726,3 +726,7 @@ body::before {
   .button, .bag-button, .categories button, .card, .collection-card, .main-nav a { transition: none; }
   .button:hover, .categories button:hover, .card:hover, .collection-card:hover { transform: none; }
 }
+
+/* Provador de cores: palco para o modelo 3D (sombra já vem no desenho) */
+.model-stage { min-height: 184px; }
+.model-stage svg { filter: none; }

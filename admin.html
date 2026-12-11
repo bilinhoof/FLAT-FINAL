@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{META}}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script src="/theme-init.js"></script>
+  <link rel="stylesheet" href="/theme.css?v=15">
+  <link rel="stylesheet" href="/flat3d.css?v=1">
+  <script type="module" src="/admin.js?v=16"></script>
+</head>
+<body class="admin-page" data-auth="{{ADMIN}}" data-setup="{{SETUP}}" data-font="{{FONT}}" style="{{STYLE}}">
+  <a class="skip" href="#admin-main">Pular para o conteúdo</a>
+  <header class="site-header admin-header"><div class="wrap header-inner"><a class="wordmark" href="/" aria-label="{{BRAND}} — início">{{WORDMARK}}</a><div class="header-actions"><a class="button nav-contact" href="/">Ver catálogo</a><div class="theme-control" data-theme-control></div></div></div></header>
+  <main id="admin-main" class="wrap admin-main" tabindex="-1"><p role="status">Carregando painel…</p></main>
+  <dialog class="modal admin-modal" id="admin-dialog" aria-label="Visualização"><button class="icon-button modal-close" data-close="admin-dialog" type="button" aria-label="Fechar visualização"><span data-icon="close"></span></button><div id="admin-dialog-body"></div></dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <noscript><p class="wrap notice">Ative o JavaScript para usar o painel administrativo.</p></noscript>
+</body>
+</html>

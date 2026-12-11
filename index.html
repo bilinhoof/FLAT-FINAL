@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FLAT3D — Impressão 3D para dar vida às suas ideias!</title>
+  <meta name="description" content="Vitrine FLAT3D: peças impressas em 3D, feitas sob encomenda. Monte sua sacola e confirme valores, disponibilidade e prazo pelo WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/config.js"></script>
+  <script type="module" src="/announcement-bar.js"></script>
+  <script type="module" src="/photo-stack.js?v=3"></script>
+  <script type="module" src="/app.js"></script>
+  <script type="module" src="/personalizados.js"></script>
+</head>
+<body>
+  <a class="skip" href="#catalogo">Pular para o catálogo</a>
+  <div id="announcement-slot"></div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="/" aria-label="FLAT3D — início"><img class="brand-logo" src="/logo-flat3d.png" alt="FLAT3D" width="220" height="42"></a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#colecoes">Coleções</a>
+        <a href="#personalizados">Personalizados</a>
+        <a href="#como-pedir">Como pedir</a>
+      </nav>
+      <button type="button" class="button secondary small welcome-launch" id="welcome-open" hidden><span data-welcome-label></span><span class="welcome-label-compact" aria-hidden="true">Cupom</span></button>
+      <button type="button" class="button bag-button" id="bag-button" aria-label="Abrir sacola">
+        🛍️ <span class="bag-label">Sacola</span> <span class="counter" id="bag-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section id="resumo-page" class="wrap standalone" hidden aria-live="polite"></section>
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <h1>Impressão 3D para dar vida às <span>suas ideias!</span></h1>
+          <p class="hero-intro">Peças decorativas, presentes e personalizados impressos em 3D, feitos sob encomenda. Monte sua sacola e confirme valores, disponibilidade e prazo pelo WhatsApp.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#catalogo">Ver catálogo</a>
+            <a class="button secondary" id="hero-whatsapp" href="https://wa.me/5579999990966" target="_blank" rel="noopener">Falar no WhatsApp</a>
+          </div>
+          <p class="hero-note">Pagamento e atendimento acontecem fora do site, pelo WhatsApp.</p>
+        </div>
+        <div class="hero-visual" id="hero-photos"></div>
+      </div>
+    </section>
+
+    <section class="wrap catalog" id="catalogo" aria-labelledby="catalog-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Produtos</p>
+          <h2 id="catalog-title">Catálogo</h2>
+          <p>Explore as peças, monte sua sacola e confirme o pedido no WhatsApp.</p>
+        </div>
+        <p class="result-count" id="result-count" aria-live="polite"></p>
+      </div>
+
+      <div class="tools">
+        <div id="categories" class="categories" role="group" aria-label="Filtrar por categoria"></div>
+        <label class="search"><span aria-hidden="true">🔍</span><span class="sr-only">Buscar no catálogo</span>
+          <input id="shop-search" type="search" placeholder="Buscar presentes..." maxlength="100">
+        </label>
+      </div>
+
+      <p class="subtle" id="catalog-status" role="status">Carregando catálogo…</p>
+      <div class="cards" id="product-grid"></div>
+    </section>
+
+    <section class="wrap collections" id="colecoes" aria-labelledby="colecoes-title">
+      <h2 id="colecoes-title">Coleções</h2>
+      <div class="collection-cards" id="collection-cards"></div>
+    </section>
+
+    <section class="personalizados" id="personalizados" aria-labelledby="personalizados-title">
+      <div class="wrap personalizados-grid">
+        <div class="personalizados-intro">
+          <p class="eyebrow personalizados-eyebrow"><span aria-hidden="true">//</span> Personalizados</p>
+          <h2 id="personalizados-title">Tem uma ideia?<br>A gente <span>imprime.</span></h2>
+          <p>Topos de bolo, brindes com a sua logo, miniaturas de pets, peças de reposição e o que mais você imaginar. Conte sua ideia e receba um orçamento sem compromisso.</p>
+          <ul class="check-list">
+            <li>Orçamento gratuito pelo WhatsApp</li>
+            <li>Você aprova o modelo antes da impressão</li>
+            <li>Pedidos a partir de 1 unidade</li>
+          </ul>
+        </div>
+        <form class="idea-card" id="idea-form">
+          <h3><span aria-hidden="true">💡</span> Conte sua ideia</h3>
+          <label class="field">Seu nome
+            <input id="idea-name" type="text" maxlength="120" autocomplete="name" placeholder="Como podemos te chamar?">
+          </label>
+          <label class="field">O que você quer imprimir? *
+            <textarea id="idea-text" required maxlength="700" rows="4" placeholder="Ex: 30 chaveiros com a logo da minha loja, em laranja e roxo."></textarea>
+          </label>
+          <p class="idea-note"><span aria-hidden="true">🖼️</span> Tem uma imagem de referência? Envie na conversa do WhatsApp.</p>
+          <button class="button whatsapp-button" type="submit"><span aria-hidden="true">💬</span> Pedir orçamento pelo WhatsApp</button>
+        </form>
+      </div>
+      <div class="wrap color-lab">
+        <div class="color-preview">
+          <div class="model-stage" id="model-stage" aria-hidden="true"></div>
+          <p class="model-name" id="model-color-name">Laranja Silk</p>
+          <p class="model-hint">Clique nas cores para provar</p>
+          <div class="model-picker" role="group" aria-label="Modelo">
+            <button type="button" class="chip active" data-model="boneco">Boneco</button>
+            <button type="button" class="chip" data-model="coracao">Coração</button>
+            <button type="button" class="chip" data-model="vaso">Vaso</button>
+          </div>
+          <button class="button primary" id="want-color" type="button">Quero nesta cor</button>
+        </div>
+        <div class="color-choices">
+          <h3>Cores disponíveis agora</h3>
+          <div class="swatches" id="swatches"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="how" id="como-pedir">
+      <div class="wrap">
+        <h2>Como pedir</h2>
+        <div class="steps">
+          <article><h3>1. Explore a coleção</h3><p>Veja fotos e preços de cada peça.</p></article>
+          <article><h3>2. Monte sua sacola</h3><p>Escolha as peças e as quantidades.</p></article>
+          <article><h3>3. Confirme no WhatsApp</h3><p>Revise o pedido. O atendimento confirma valor, disponibilidade, prazo e frete.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p><img class="footer-logo" src="/logo-flat3d.png" alt="FLAT3D" width="180" height="34"></p>
+        <p>Impressão 3D para dar vida às suas ideias!</p>
+      </div>
+      <div>
+        <h2>Explore</h2>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#como-pedir">Como pedir</a>
+      </div>
+      <div>
+        <h2>Atendimento</h2>
+        <a id="footer-whatsapp" href="https://wa.me/5579999990966" target="_blank" rel="noopener">WhatsApp da loja</a>
+        <a href="https://www.instagram.com/flat3dof" target="_blank" rel="noopener">Instagram @flat3dof</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom"><span>FLAT3D — exemplo adaptado para Supabase + Cloudflare</span></div>
+  </footer>
+
+  <dialog class="welcome-dialog" id="welcome-dialog" aria-labelledby="welcome-title" data-managed-dialog></dialog>
+  <dialog class="promotion-card promo-dialog" id="promotion-dialog" aria-labelledby="promotion-title"></dialog>
+
+  <dialog class="drawer" id="bag" aria-labelledby="bag-title">
+    <div class="drawer-head">
+      <h2 id="bag-title">Minha sacola</h2>
+      <button type="button" class="icon-button" id="bag-close" aria-label="Fechar sacola">✕</button>
+    </div>
+    <div id="bag-body" class="drawer-body"></div>
+    <label class="bag-field">Seu nome (opcional)
+      <input id="customer-name" type="text" maxlength="120" autocomplete="name" placeholder="Como te chamamos?">
+    </label>
+    <label class="bag-field">Seu WhatsApp (opcional)
+      <input id="customer-phone" type="tel" maxlength="30" autocomplete="tel" placeholder="(79) 99999-9999">
+    </label>
+    <div class="drawer-foot" id="bag-foot"></div>
+    <p class="bag-status" id="bag-status" role="status"></p>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+  <noscript><p class="wrap notice">Ative o JavaScript para navegar pelo catálogo e montar sua sacola.</p></noscript>
+</body>
+</html>

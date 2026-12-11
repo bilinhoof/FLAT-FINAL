@@ -1,0 +1,253 @@
+{
+  "brand": "FLAT3D",
+  "whatsapp": "5579999990966",
+  "categories": [
+    {
+      "id": "categoria-decoracao",
+      "name": "Decoração",
+      "sort": 10
+    },
+    {
+      "id": "categoria-presentes",
+      "name": "Presentes",
+      "sort": 20
+    },
+    {
+      "id": "categoria-personalizados",
+      "name": "Personalizados",
+      "sort": 30
+    }
+  ],
+  "collections": [
+    {
+      "id": "colecao-enfeites",
+      "slug": "enfeites",
+      "name": "Enfeites",
+      "intro": "Peças decorativas impressas em 3D para a coleção de Natal.",
+      "sort": 10,
+      "image": "/images/monte-seu-kit-natalino.card.webp"
+    },
+    {
+      "id": "colecao-presentes",
+      "slug": "presentes",
+      "name": "Presentes",
+      "intro": "Peças para presentear e guardar momentos especiais.",
+      "sort": 20,
+      "image": "/images/porta-terco-n-s-de-aparecida.card.webp"
+    },
+    {
+      "id": "colecao-luminarias",
+      "slug": "luminarias",
+      "name": "Luminárias",
+      "intro": "Peças com iluminação para compor ambientes.",
+      "sort": 30,
+      "image": "/images/arvore-de-natal-iluminada-3d.card.webp"
+    },
+    {
+      "id": "colecao-personalizados",
+      "slug": "personalizados",
+      "name": "Personalizados",
+      "intro": "Peças com cores, nomes e detalhes escolhidos por você.",
+      "sort": 40,
+      "image": "/images/personagens-animados.card.webp"
+    }
+  ],
+  "items": [
+    {
+      "code": "F3D-01",
+      "name": "MONTE SEU KIT NATALINO!",
+      "slug": "monte-seu-kit-natalino",
+      "sort": 0,
+      "priceMode": "from",
+      "cents": 6000,
+      "categoryId": "categoria-decoracao",
+      "collection": "enfeites",
+      "imagePath": "/images/monte-seu-kit-natalino.card.webp",
+      "photoId": "3a919dc338c0dc550b745e9ccd60522736993159",
+      "short": "Fale pelo WhatsApp para confirmar detalhes, opções, disponibilidade e prazo.",
+      "availability": "made_to_order"
+    },
+    {
+      "code": "F3D-02",
+      "name": "Presépio Moderno Dourado",
+      "slug": "presepio-moderno-dourado",
+      "sort": 10,
+      "priceMode": "fixed",
+      "cents": 6000,
+      "categoryId": "categoria-decoracao",
+      "collection": "enfeites",
+      "imagePath": "/images/presepio-moderno-dourado.card.webp",
+      "photoId": "b285017f06a455161a14602444f02c1d28d9aad7",
+      "short": "Fale pelo WhatsApp para confirmar detalhes, opções, disponibilidade e prazo.",
+      "availability": "made_to_order"
+    },
+    {
+      "code": "F3D-03",
+      "name": "Presépio Moderno",
+      "slug": "presepio-moderno",
+      "sort": 20,
+      "priceMode": "fixed",
+      "cents": 6000,
+      "categoryId": "categoria-decoracao",
+      "collection": "enfeites",
+      "imagePath": "/images/presepio-moderno.card.webp",
+      "photoId": "23a18c687fb83ee74059ef086368947afe29af52",
+      "short": "Fale pelo WhatsApp para confirmar detalhes, opções, disponibilidade e prazo.",
+      "availability": "made_to_order"
+    },
+    {
+      "code": "F3D-04",
+      "name": "Porta Terço N S de Aparecida",
+      "slug": "porta-terco-n-s-de-aparecida",
+      "sort": 30,
+      "priceMode": "from",
+      "cents": 3500,
+      "categoryId": "categoria-presentes",
+      "collection": "presentes",
+      "imagePath": "/images/porta-terco-n-s-de-aparecida.card.webp",
+      "photoId": "16dfb0d575ff91166115c280148385e98485d50e",
+      "short": "Fale pelo WhatsApp para confirmar detalhes, opções, disponibilidade e prazo.",
+      "availability": "made_to_order"
+    },
+    {
+      "code": "F3D-05",
+      "name": "Porta Terço Jesus",
+      "slug": "porta-terco-jesus",
+      "sort": 40,
+      "priceMode": "from",
+      "cents": 3500,
+      "categoryId": "categoria-presentes",
+      "collection": "presentes",
+      "imagePath": "/images/porta-terco-jesus.card.webp",
+      "photoId": "03ae5be40e7b650d154813dad4642c33dae226b1",
+      "short": "Fale pelo WhatsApp para confirmar detalhes, opções, disponibilidade e prazo.",
+      "availability": "made_to_order"
+    },
+    {
+      "code": "F3D-06",
+      "name": "Árvore Moderna Iluminada",
+      "slug": "arvore-moderna-iluminada",
+      "sort": 50,
+      "priceMode": "fixed",
+      "cents": 4000,
+      "categoryId": "categoria-decoracao",
+      "collection": "luminarias",
+      "imagePath": "/images/arvore-moderna-iluminada.card.webp",
+      "photoId": "376b9d542249f5f1ccfcda3f182c58c31000527a",
+      "short": "Fale pelo WhatsApp para confirmar detalhes, opções, disponibilidade e prazo.",
+      "availability": "made_to_order"
+    },
+    {
+      "code": "F3D-07",
+      "name": "Árvore de Natal Iluminada 3D",
+      "slug": "arvore-de-natal-iluminada-3d",
+      "sort": 60,
+      "priceMode": "fixed",
+      "cents": 5500,
+      "categoryId": "categoria-decoracao",
+      "collection": "luminarias",
+      "imagePath": "/images/arvore-de-natal-iluminada-3d.card.webp",
+      "photoId": "59cf2b6984c5602d4fb94f75bfbe8cef9d991217",
+      "short": "Fale pelo WhatsApp para confirmar detalhes, opções, disponibilidade e prazo.",
+      "availability": "made_to_order"
+    },
+    {
+      "code": "F3D-08",
+      "name": "Cantinho da Oração N. S. Aparecida",
+      "slug": "cantinho-da-oracao-n-s-aparecida",
+      "sort": 70,
+      "priceMode": "from",
+      "cents": 6000,
+      "categoryId": "categoria-presentes",
+      "collection": "presentes",
+      "imagePath": "/images/cantinho-da-oracao-n-s-aparecida.card.webp",
+      "photoId": "e6fdafd903a6a0503b4a23f3bee624c4625f6b8d",
+      "short": "Fale pelo WhatsApp para confirmar detalhes, opções, disponibilidade e prazo.",
+      "availability": "made_to_order"
+    },
+    {
+      "code": "F3D-09",
+      "name": "Personagens Animados",
+      "slug": "personagens-animados",
+      "sort": 80,
+      "priceMode": "from",
+      "cents": 6000,
+      "categoryId": "categoria-personalizados",
+      "collection": "personalizados",
+      "imagePath": "/images/personagens-animados.card.webp",
+      "photoId": "cbe03c8b0c386f66ef9c6abcd505e874b6e69ccf",
+      "short": "Fale pelo WhatsApp para confirmar detalhes, opções, disponibilidade e prazo.",
+      "availability": "made_to_order"
+    },
+    {
+      "code": "F3D-10",
+      "name": "Personagens animados Peaky Blinders",
+      "slug": "personagens-animados-peaky-blinders",
+      "sort": 90,
+      "priceMode": "from",
+      "cents": 12000,
+      "categoryId": "categoria-personalizados",
+      "collection": "personalizados",
+      "imagePath": "/images/personagens-animados-peaky-blinders.card.webp",
+      "photoId": "4964279f2f28a18a5c54122abca9fb085a1cd4f6",
+      "short": "Fale pelo WhatsApp para confirmar detalhes, opções, disponibilidade e prazo.",
+      "availability": "made_to_order"
+    },
+    {
+      "code": "F3D-11",
+      "name": "Santos e Anjos 15CM",
+      "slug": "santos-e-anjos-15cm",
+      "sort": 100,
+      "priceMode": "from",
+      "cents": 4000,
+      "categoryId": "categoria-presentes",
+      "collection": "presentes",
+      "imagePath": "/images/santos-e-anjos-15cm.card.webp",
+      "photoId": "424168e06b31a3418124cf76afd506cdadb2c79d",
+      "short": "Fale pelo WhatsApp para confirmar detalhes, opções, disponibilidade e prazo.",
+      "availability": "made_to_order"
+    },
+    {
+      "code": "F3D-12",
+      "name": "Escultura de Jesus para Parede",
+      "slug": "escultura-de-jesus-para-parede",
+      "sort": 110,
+      "priceMode": "fixed",
+      "cents": 2000,
+      "categoryId": "categoria-decoracao",
+      "collection": "enfeites",
+      "imagePath": "/images/escultura-de-jesus-para-parede.card.webp",
+      "photoId": "a7c1bec8f825b8a5763490d95dd31085d7f19f16",
+      "short": "Fale pelo WhatsApp para confirmar detalhes, opções, disponibilidade e prazo.",
+      "availability": "made_to_order"
+    },
+    {
+      "code": "F3D-13",
+      "name": "Escultura de Jesus (Busto)",
+      "slug": "escultura-de-jesus-busto",
+      "sort": 120,
+      "priceMode": "from",
+      "cents": 6000,
+      "categoryId": "categoria-decoracao",
+      "collection": "enfeites",
+      "imagePath": "/images/escultura-de-jesus-busto.card.webp",
+      "photoId": "1f66c55eb3665b97a70aa70db23d8b197e1ab1a2",
+      "short": "Fale pelo WhatsApp para confirmar detalhes, opções, disponibilidade e prazo.",
+      "availability": "made_to_order"
+    },
+    {
+      "code": "F3D-14",
+      "name": "Estátua Sagrada Família",
+      "slug": "estatua-sagrada-familia",
+      "sort": 130,
+      "priceMode": "fixed",
+      "cents": 6000,
+      "categoryId": "categoria-presentes",
+      "collection": "presentes",
+      "imagePath": "/images/estatua-sagrada-familia.card.webp",
+      "photoId": "d49513131511075d6abfe82dea0a516daf1d6cf2",
+      "short": "Fale pelo WhatsApp para confirmar detalhes, opções, disponibilidade e prazo.",
+      "availability": "made_to_order"
+    }
+  ]
+}

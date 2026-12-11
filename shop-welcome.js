@@ -9,7 +9,6 @@ export function mountWelcome({ hasBag, apply, canAuto }) {
   let campaign, issue, assistance;
   let source = 'botao';
   let timer, expiryTimer, seen = false, interactingUntil = 0;
-  const button = $('#welcome-open');
   const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Recife', dateStyle: 'short' });
   const presentation = welcomePresentation(dialog, {
     hasBag, apply, assistance: () => assistance,
@@ -25,23 +24,14 @@ export function mountWelcome({ hasBag, apply, canAuto }) {
     async recover(key) {
       const result = await api('/api/boas-vindas/recuperar', { method: 'POST', data: { key } });
       issue = result.issue;
-      refreshButton();
       return result;
     },
     async submit(data) {
       const result = await api('/api/boas-vindas', { method: 'POST', data: { ...data, source } });
       issue = result.issue;
-      refreshButton();
       return result;
     },
   });
-
-  function refreshButton() {
-    button.hidden = !campaign?.button && !issue;
-    const label = issue ? 'Meu cupom' : campaign?.button || '';
-    $('[data-welcome-label]', button).textContent = label;
-    button.setAttribute('aria-label', label);
-  }
 
   function frequency() {
     return campaign.frequency === 'day' ? [localStorage, day.format(new Date())] : [sessionStorage, 'shown'];
@@ -73,7 +63,6 @@ export function mountWelcome({ hasBag, apply, canAuto }) {
     else {
       campaign = null;
       clearTimeout(timer);
-      refreshButton();
     }
   }
 
@@ -105,7 +94,6 @@ export function mountWelcome({ hasBag, apply, canAuto }) {
     open('faixa');
   }
 
-  button.addEventListener('click', () => open('botao'), { signal });
   document.addEventListener('click', (event) => {
     if (!event.target.closest('a[href="/#boas-vindas"]') || (!campaign && !issue)) return;
     event.preventDefault();
@@ -120,7 +108,6 @@ export function mountWelcome({ hasBag, apply, canAuto }) {
     void api('/api/boas-vindas', { signal }).then((data) => {
       if (signal.aborted) return;
       ({ campaign, issue, assistance } = data);
-      refreshButton();
       expire();
       hashOpen();
       if (canAuto && campaign && campaign.frequency !== 'never' && !issue && !shown()) timer = setTimeout(auto, campaign.delay * 1000);

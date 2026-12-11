@@ -34,7 +34,7 @@ function welcomeForm(campaign, recover) {
         <p id="welcome-use" class="helper">Usamos seu número para cadastrar, vincular e conferir o benefício. <a href="/privacidade" target="_blank" rel="noopener">Política de privacidade</a></p>
         <label class="field check welcome-optin"><input name="marketing" type="checkbox"> Quero receber novidades e promoções da FLAT3D pelo WhatsApp.</label>
         ${campaign.hasEligibleProducts === false ? '<p class="helper">Os produtos participantes estão em preparação. Guarde o cupom para usar quando estiverem disponíveis, dentro da validade.</p>' : ''}
-        <p class="helper welcome-terms">${esc(campaign.terms)} Compras anteriores confirmadas pela loja, inclusive pelo atendimento, contam para a elegibilidade.</p>
+        <p class="helper welcome-terms">${esc(campaign.terms)}</p>
         <a data-welcome-assistance hidden class="welcome-assistance" target="_blank" rel="noopener">Falar com o atendimento</a>
       </div>
       <button type="submit" data-welcome-group data-welcome-control class="button primary welcome-submit">${esc(campaign.submit)}</button>

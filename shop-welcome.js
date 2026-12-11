@@ -1,6 +1,6 @@
 import { $, api } from './common.js?v=6';
 import { claimMarketingDialog } from './interface.js';
-import { welcomePresentation } from './welcome-view.js';
+import { welcomePresentation } from './welcome-view.js?v=20261211';
 
 export function mountWelcome({ hasBag, apply, canAuto }) {
   const dialog = $('#welcome-dialog');

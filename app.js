@@ -13,8 +13,8 @@
 // /api/popups e /api/boas-vindas (lógica dos shop-*.js do projeto original).
 
 import { mountPromotions } from './shop-promotions.js';
-import { mountWelcome } from './shop-welcome.js';
-import { loadBag, saveBag } from './bag-store.js';
+import { mountWelcome } from './shop-welcome.js?v=20261211';
+import { loadBag, saveBag } from './bag-store.js?v=20261211';
 
 const config = window.FLAT3D_CONFIG || {};
 const WHATSAPP = config.WHATSAPP_NUMBER || "5579999990966";

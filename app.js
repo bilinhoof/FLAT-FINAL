@@ -14,6 +14,7 @@
 
 import { mountPromotions } from './shop-promotions.js';
 import { mountWelcome } from './shop-welcome.js';
+import { loadBag, saveBag } from './bag-store.js';
 
 const config = window.FLAT3D_CONFIG || {};
 const WHATSAPP = config.WHATSAPP_NUMBER || "5579999990966";
@@ -318,6 +319,7 @@ function renderGrid() {
     btn.addEventListener("click", () => {
       const code = btn.dataset.add;
       state.bag.set(code, (state.bag.get(code) || 0) + 1);
+      saveBag(state.bag);
       renderBag();
       toast("Adicionado à sacola.");
     })
@@ -331,9 +333,12 @@ function renderAll() {
 }
 
 function bagLines() {
-  return [...state.bag.entries()].map(([code, qty]) => {
+  if (!state.catalog) return [];
+  // Itens restaurados são validados contra o catálogo atual: produto que
+  // saiu do catálogo não aparece nem entra no total (preço sempre atual).
+  return [...state.bag.entries()].flatMap(([code, qty]) => {
     const item = state.catalog.items.find((i) => i.code === code);
-    return { ...item, qty, lineTotal: item.cents * qty };
+    return item ? [{ ...item, qty, lineTotal: item.cents * qty }] : [];
   });
 }
 
@@ -341,9 +346,27 @@ function bagTotal() {
   return bagLines().reduce((sum, l) => sum + l.lineTotal, 0);
 }
 
+// Remove da sacola salva códigos que não existem mais no catálogo.
+// Só roda com o catálogo do Supabase confirmado (ou sem Supabase
+// configurado): com o catálogo local provisório, um produto criado no
+// painel poderia ser apagado antes da atualização chegar.
+function pruneBag() {
+  const supabaseConfigured =
+    config.SUPABASE_URL && config.SUPABASE_ANON_KEY && !config.SUPABASE_URL.includes("SEU-PROJETO");
+  if (!state.catalog || (supabaseConfigured && state.source !== "supabase")) return;
+  let changed = false;
+  for (const code of [...state.bag.keys()]) {
+    if (!state.catalog.items.some((i) => i.code === code)) {
+      state.bag.delete(code);
+      changed = true;
+    }
+  }
+  if (changed) saveBag(state.bag);
+}
+
 function renderBag() {
-  $("#bag-count").textContent = [...state.bag.values()].reduce((a, b) => a + b, 0);
   const lines = bagLines();
+  $("#bag-count").textContent = lines.reduce((a, l) => a + l.qty, 0);
   $("#bag-body").innerHTML = lines.length
     ? lines
         .map(
@@ -375,6 +398,7 @@ function renderBag() {
   document.querySelectorAll("[data-inc]").forEach((b) =>
     b.addEventListener("click", () => {
       state.bag.set(b.dataset.inc, state.bag.get(b.dataset.inc) + 1);
+      saveBag(state.bag);
       renderBag();
     })
   );
@@ -383,6 +407,7 @@ function renderBag() {
       const qty = state.bag.get(b.dataset.dec) - 1;
       if (qty <= 0) state.bag.delete(b.dataset.dec);
       else state.bag.set(b.dataset.dec, qty);
+      saveBag(state.bag);
       renderBag();
     });
   });
@@ -450,6 +475,7 @@ async function confirmOrder() {
   }
   window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(orderMessage(reference, discount))}`, "_blank", "noopener");
   state.bag.clear();
+  saveBag(state.bag);
   state.coupon = null;
   saveCoupon();
   renderBag();
@@ -481,6 +507,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (collectionMatch) state.collection = decodeURIComponent(collectionMatch[1]);
 
   loadCoupon();
+  state.bag = loadBag(); // restaura a sacola salva antes de qualquer renderização
   void loadSiteContent();
   // Pop-ups promocionais (home) e campanha de boas-vindas.
   try {
@@ -525,10 +552,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
   if (catalogReady) {
     refreshCatalogFromSupabase().then((changed) => {
-      if (changed) {
-        renderAll();
-        renderBag();
-      }
+      pruneBag();
+      if (changed) renderAll();
+      renderBag();
       // Se o Supabase não respondeu, o catálogo local fica valendo.
       if (state.source !== "supabase") showLocalCatalogNotice();
     });

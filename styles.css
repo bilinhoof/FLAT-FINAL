@@ -106,11 +106,14 @@ section h2 { font-size: 1.7rem; margin: 0 0 8px; color: var(--accent); }
 .steps article { border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
 
 .site-footer { border-top: 1px solid var(--line); background: #160829; color: #fff; }
-.site-footer a { color: #fff; }
-.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; padding-top: 28px; padding-bottom: 20px; }
-.footer-grid h2 { font-size: 1rem; }
-.footer-grid a { display: block; margin: 6px 0; }
-.footer-bottom { border-top: 1px solid #ffffff26; padding: 14px 20px; color: #cfc3ec; font-size: .9rem; }
+.site-footer a { color: #fff; text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.footer-grid { display: grid; grid-template-columns: 1.5fr .8fr 1fr; gap: 24px 40px; padding-top: 52px; padding-bottom: 40px; }
+.footer-grid h2 { font-size: 1rem; margin: 0 0 12px; }
+.footer-grid a { display: block; margin: 10px 0; }
+.footer-grid p { margin: 12px 0 0; }
+.footer-grid > div > p:first-child { margin-top: 0; }
+.footer-bottom { border-top: 1px dashed #ffffff40; padding: 18px 20px 26px; color: #cfc3ec; font-size: .9rem; text-align: center; }
 
 .drawer { border: 0; border-radius: 16px; padding: 20px; width: min(520px, 92vw); }
 .drawer::backdrop { background: rgba(0, 0, 0, .45); }
@@ -141,6 +144,7 @@ section h2 { font-size: 1.7rem; margin: 0 0 8px; color: var(--accent); }
   .bag-label { display:none; }
   .bag-line { grid-template-columns: 48px 1fr auto; }
   .bag-line > strong:last-child { grid-column: 3; }
+  .footer-grid { grid-template-columns: 1fr; gap: 22px; padding-top: 38px; padding-bottom: 30px; }
 }
 
 
